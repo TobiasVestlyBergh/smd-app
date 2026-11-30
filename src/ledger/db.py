@@ -47,6 +47,7 @@ class Account(Base):
     name: Mapped[str] = mapped_column(String(50), unique=True)
     rows: Mapped[list[TransactionRow]] = relationship(back_populates="account")
 
+
 class TransactionRow(Base):
     """One row of the table `transactions`."""
 
@@ -59,6 +60,7 @@ class TransactionRow(Base):
     amount: Mapped[Decimal] = mapped_column(Money)
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"))
     account: Mapped[Account] = relationship(back_populates="rows")
+
 
 engine = create_engine(DATABASE_URL)
 
