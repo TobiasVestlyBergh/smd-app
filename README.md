@@ -16,3 +16,35 @@ uv run ledger spending
 ## Author
 
 TobiasVestlyBergh
+
+## Running with Docker
+
+Copy the environment file and choose a password in `.env`.
+
+```bash
+cp .env.example .env
+```
+
+Start the application:
+
+```bash
+docker compose up --build
+```
+
+- Frontend: http://localhost:8080
+- API: http://localhost:8000
+
+Import the sample transactions from the CSV file in a second terminal.
+Replace YOUR_PASSWORD with the password in `.env`.
+
+```bash
+DATABASE_URL=postgresql://ledger:YOUR_PASSWORD@localhost:5432/ledger uv run ledger import
+```
+
+Stop the application:
+
+```bash
+docker compose down
+```
+
+The data is stored in the PostgreSQL volume and survives a restart.
